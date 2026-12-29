@@ -1,0 +1,61 @@
+SPL BLINK - bo cai rieng
+========================
+
+Bo nay chi them nhap nhay bien toc do. Khong cai lai Android Auto,
+CarPlay hay VietMap BLE.
+
+Dieu kien
+- Xe da cai bo D:\car\VIETNAV, va vietmap-h50 dang ghi gioi han vao vm_spl.txt.
+- USB FAT32. Chep TOAN BO thu muc nay ra goc USB, ke ca jci-autoupdate
+  va file .up.
+
+Tren xe
+1. Bat may, cam USB, chon cai dat.
+2. Bam Install, roi chon Ban C hoac Ban bash.
+   Truoc khi ghi, bo cai kiem tra dung ban da chon. Neu ban do khong chay duoc, man hinh bao loi va khong chep file, khong sua early.sh.
+   Neu sleep khong nhan 0.5 giay, chi bao canh bao va van cai tiep.
+   Khi cai lai, bo cai dung app dang chay, chep ban moi ra file tam, roi moi thay file cai. Neu thay file khong duoc, app cu duoc bat lai.
+3. Khi gioi han tang, bien khong nhay. Dong dan duong them "NN km/h" trong 5 giay.
+   Giam tu 10 km/h tro xuong: bien khong nhay. Dong dan duong them "NN km/h" trong 7 giay.
+   Giam nhieu hon 10 km/h: bien nhay 5 giay. Cung luc do, dong dan duong them "NN km/h" va giu 10 giay.
+   Nhay bang cach doi qua lai so cu va so moi. Khong ghi 0.
+   Neu dang co canh bao som hoac thong tin khac, khong ghi de; them vao danh sach hien lan luot.
+   Bo cai khong va thu vien HUD. Neu xe dang dung ban va cu, bo cai tra lai ban goc.
+   Sau khi tra thu vien, khoi dong lai xe.
+4. Khi VietMap bao truoc bien toc do, HUD hien chu kieu "60 km/h - 421m".
+   Bien toc do van giu gioi han hien tai, khong doi sang so sap toi, va khong nhap nhay.
+   Neu cho re con tu 500 m tro xuong, chi doi dong ten duong, giu khoang cach that, trong 5 giay.
+   Neu cho re con hon 500 m, khoang cach tam doi thanh 200 m de dong chu hien ra,
+   va giu den khi gioi han bang so sap toi. Neu khung f0 het, giu them toi da 90 giay.
+   Canh bao toc do doc ca hai o trong khung 0x03, phong khi o thu nhat la camera.
+   Neu hai bien canh bao con hieu luc, HUD thay phien hien tung bien moi 1 giay den khi tung bien het han.
+   Ma 0x05 va 0x06 deu la bien khu dan cu. HUD hien "Khu dan cu - NNNm" tren dong ten duong.
+   Neu vua co canh bao toc do vua co khu dan cu, HUD hien lan luot den khi tung muc het.
+   Khu dan cu het khi khung het, hoac sau 60 giay. Neu khoang cach lon hon 1000 m, giu toi da 2 phut.
+   Luc hien khu dan cu, bien toc do giu so that, khong nhap nhay so canh bao.
+   Het canh bao thi tra lai dung ten duong tieng Viet va khoang cach H50 vua ghi.
+5. Moi 2 tieng, app xoa noi dung trace H50 de canh bao van doc duoc khung moi.
+   Trace van bat khi app chay, vi canh bao doc khung 0xf0 tu file do.
+6. Ban C va ban bash deu khong ghi log nhap nhay.
+   Chi ghi khi dat SPL_BLINK_DEBUG=1.
+
+Thu log VietMap H50
+1. Sau khi Install, khoi dong lai xe mot lan de bat trace.
+2. Chay xe, mo VietMap, de H50 nhan dan duong, bien bao, gioi han toc do.
+   Neu can raw data bien khu dan cu, chay doan co bien R.420 hoac R.421
+   va de VietMap bao truoc bien do.
+3. Cam USB, chon Thu log. Man hinh hien so khung, lo trinh, gioi han toc do.
+4. Bam Ghi USB neu muon luu. Bam Khong thi khong ghi gi len USB.
+5. Mang ve thu muc h50-debug-<ngay-gio> tren USB.
+   h50-route-trace.log: lenh, header_hex, payload_hex.
+   h50-cmu.log: H50_ROUTE, SPEED_LIMIT.
+Thu nhieu lan duoc. Moi lan mot thu muc rieng.
+
+Go bo
+- Cam lai USB nay, bam Uninstall.
+- Go bo nay TRUOC khi go bo kit VIETNAV, vi bo nay co sua
+  /jci/scripts/vietmap-ble-start.sh, co thay vietmap-h50, va co giu ban sao luu.
+- Uninstall tra lai vietmap-h50 goc neu ban tren xe van la ban cua bo nay.
+- Uninstall tra lai thu vien HUD goc neu xe van dang dung ban va cu. Khoi dong lai xe sau khi go.
+
+Neu cai lai kit VIETNAV sau nay, chay lai Install cua bo nay.
