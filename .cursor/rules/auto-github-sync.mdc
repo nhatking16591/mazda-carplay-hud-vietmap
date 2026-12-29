@@ -1,0 +1,18 @@
+---
+description: After finished repo changes, commit and push to GitHub
+alwaysApply: true
+---
+
+# Auto-sync finished changes to GitHub
+
+When a change in this repository is finished, update GitHub in the same turn.
+
+1. Review `git status`, `git diff`, and recent commit messages.
+2. Commit the finished source changes with a concise message that explains why.
+3. Push the current branch to `origin`.
+4. Skip logs, caches, captures, secrets, local runtime files, and unrelated leftover files.
+5. Do not force-push, skip hooks, or amend commits that are already on the remote.
+6. If there is nothing to commit, do not create an empty commit. If the branch is already pushed, do not push again.
+7. If commit or push fails, fix the cause when it is safe, then retry. Report the GitHub URL or the failure.
+
+This rule is the standing request to commit and push finished work in this repo.

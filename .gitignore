@@ -13,3 +13,8 @@ mazda/m3-toolchain/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Local tooling runtime
+tooling/**/*.log
+tooling/**/__pycache__/
+*.pyc
